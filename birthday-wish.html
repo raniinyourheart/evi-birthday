@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wish Spesial untuk Evi Shinta Valentine Saragih</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffccdd 0%, #ff99bb 50%, #ff6699 100%);
+            color: #660033;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        /* Background Hearts */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart-3d {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff3366;
+            transform-style: preserve-3d;
+            animation: floatHeart 20s linear infinite;
+            opacity: 0.7;
+        }
+        
+        .heart-3d::before,
+        .heart-3d::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff3366;
+            border-radius: 50%;
+        }
+        
+        .heart-3d::before {
+            top: -15px;
+            left: 0;
+        }
+        
+        .heart-3d::after {
+            top: 0;
+            left: 15px;
+        }
+        
+        .heart-3d::after {
+            transform: rotate(45deg);
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotateX(360deg) rotateY(360deg) rotateZ(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        /* Container Utama */
+        .wish-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Header */
+        .wish-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .wish-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ff0066;
+            text-shadow: 
+                3px 3px 0 #ffccdd,
+                6px 6px 0 rgba(255, 0, 102, 0.2);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes titleGlow {
+            0% { text-shadow: 3px 3px 0 #ffccdd, 6px 6px 0 rgba(255, 0, 102, 0.2); }
+            100% { text-shadow: 3px 3px 0 #ffccdd, 6px 6px 20px rgba(255, 0, 102, 0.4); }
+        }
+        
+        .birthday-person {
+            font-size: 2.5rem;
+            color: #cc0066;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 0, 102, 0.2);
+        }
+        
+        /* Wish Text Container */
+        .wish-text-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 
+                0 20px 50px rgba(255, 0, 102, 0.15),
+                inset 0 0 30px rgba(255, 204, 221, 0.5);
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #ff99cc;
+        }
+        
+        .wish-text-container::before {
+            content: '💌';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            z-index: 3;
+            background: white;
+            padding: 0 20px;
+        }
+        
+        /* Wish Text Display */
+        .wish-text-display {
+            font-size: 1.8rem;
+            line-height: 1.8;
+            color: #660033;
+            min-height: 400px;
+            white-space: pre-wrap;
+            font-family: 'Georgia', serif;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .wish-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 2.2rem;
+            background-color: #ff0066;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        /* Video Container */
+        .video-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 50px;
+            box-shadow: 
+                0 15px 40px rgba(255, 0, 102, 0.15),
+                inset 0 0 25px rgba(255, 204, 221, 0.5);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #ff99cc;
+        }
+        
+        .video-container::before {
+            content: '🎬';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            z-index: 3;
+            background: white;
+            padding: 0 15px;
+        }
+        
+        .video-title {
+            font-size: 2.2rem;
+            color: #ff0066;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 2px 2px 0 #ffccdd;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 450px;
+            background: #000;
+            position: relative;
+        }
+        
+        #birthdayVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+        
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            z-index: 10;
+        }
+        
+        .video-btn {
+            background: #ff0066;
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .video-btn:hover {
+            background: #ff3385;
+            transform: scale(1.1);
+        }
+        
+        .video-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            z-index: 5;
+        }
+        
+        .video-loading::before {
+            content: '⏳';
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 20px;
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Next Container */
+        .next-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .next-button {
+            padding: 25px 80px;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #ff0066, #ff3399, #ff66cc);
+            border: none;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 15px 40px rgba(255, 0, 102, 0.4),
+                0 0 30px rgba(255, 102, 204, 0.3);
+            animation: nextButtonGlow 2s ease-in-out infinite alternate;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .next-button::before {
+            content: '✨';
+            margin-right: 15px;
+            animation: sparkle 1.5s infinite;
+        }
+        
+        .next-button::after {
+            content: 'Klik buat liat love estetik';
+        }
+        
+        @keyframes nextButtonGlow {
+            0% { 
+                box-shadow: 
+                    0 15px 40px rgba(255, 0, 102, 0.4),
+                    0 0 30px rgba(255, 102, 204, 0.3);
+            }
+            100% { 
+                box-shadow: 
+                    0 20px 50px rgba(255, 0, 102, 0.6),
+                    0 0 40px rgba(255, 102, 204, 0.5),
+                    0 0 60px rgba(255, 153, 204, 0.4);
+            }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.3) rotate(180deg); }
+        }
+        
+        .next-button:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 
+                0 25px 60px rgba(255, 0, 102, 0.6),
+                0 0 50px rgba(255, 102, 204, 0.5);
+        }
+        
+        .next-button:active {
+            transform: translateY(5px) scale(0.95);
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 204, 221, 0.5);
+            border-radius: 5px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0066, #ff66cc);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+        
+        /* Kontrol Musik */
+        .music-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+        
+        .music-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff0066, #ff66cc);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 
+                0 10px 25px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(255, 102, 204, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: musicBtnPulse 3s infinite alternate;
+        }
+        
+        @keyframes musicBtnPulse {
+            0% { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 102, 204, 0.4); }
+            100% { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 102, 204, 0.8); }
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.2) rotate(15deg);
+            box-shadow: 
+                0 15px 30px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 102, 204, 0.8);
+        }
+        
+        /* Responsif */
+        @media (max-width: 1024px) {
+            .wish-title {
+                font-size: 3rem;
+            }
+            
+            .birthday-person {
+                font-size: 2rem;
+                padding: 12px 30px;
+            }
+            
+            .wish-text-display {
+                font-size: 1.6rem;
+                min-height: 350px;
+            }
+            
+            .video-player {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .wish-container {
+                padding: 20px 15px;
+            }
+            
+            .wish-title {
+                font-size: 2.5rem;
+            }
+            
+            .birthday-person {
+                font-size: 1.8rem;
+                padding: 10px 25px;
+            }
+            
+            .wish-text-container,
+            .video-container {
+                padding: 25px 20px;
+            }
+            
+            .wish-text-display {
+                font-size: 1.4rem;
+                min-height: 300px;
+                padding: 15px;
+            }
+            
+            .video-player {
+                height: 350px;
+            }
+            
+            .video-title {
+                font-size: 1.8rem;
+            }
+            
+            .next-button {
+                padding: 20px 50px;
+                font-size: 1.5rem;
+            }
+            
+            .video-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .wish-title {
+                font-size: 2rem;
+            }
+            
+            .birthday-person {
+                font-size: 1.5rem;
+                padding: 8px 20px;
+            }
+            
+            .wish-text-display {
+                font-size: 1.2rem;
+                min-height: 250px;
+            }
+            
+            .video-player {
+                height: 250px;
+            }
+            
+            .video-title {
+                font-size: 1.5rem;
+            }
+            
+            .next-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .music-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Hearts 3D -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <!-- Container Utama -->
+    <div class="wish-container">
+        <!-- Header -->
+        <div class="wish-header">
+            <h1 class="wish-title">WISH SPESIAL</h1>
+            <div class="birthday-person">EVI SHINTA VALENTINE SARAGIH</div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <!-- Wish Text -->
+        <div class="wish-text-container">
+            <div class="wish-text-display" id="wishTextDisplay"></div>
+        </div>
+        
+        <!-- Video Player -->
+        <div class="video-container">
+            <h2 class="video-title">Video Spesial untuk Kamu</h2>
+            <div class="video-wrapper">
+                <div class="video-player" id="videoPlayer">
+                    <!-- Loading indicator -->
+                    <div class="video-loading" id="videoLoading">
+                        Memuat video spesial...
+                    </div>
+                    
+                    <!-- Video element -->
+                    <video id="birthdayVideo" controls>
+                        <source src="evi.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutar video HTML5.
+                    </video>
+                    
+                    <!-- Video controls custom -->
+                    <div class="video-controls" id="customControls">
+                        <button class="video-btn" id="playBtn">▶️</button>
+                        <button class="video-btn" id="muteBtn">🔊</button>
+                        <button class="video-btn" id="fullscreenBtn">⛶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Next Button -->
+        <div class="next-container">
+            <button class="next-button" id="nextButton"></button>
+        </div>
+    </div>
+    
+    <!-- Kontrol Musik -->
+    <div class="music-controls">
+        <button class="music-btn" id="musicToggle">🎵</button>
+    </div>
+    
+    <!-- Audio untuk Lagu -->
+    <audio id="backgroundMusic" loop>
+        <source src="message.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ========== ELEMEN DOM ==========
+            const floatingHearts = document.getElementById('floatingHearts');
+            const wishTextDisplay = document.getElementById('wishTextDisplay');
+            const progressBar = document.getElementById('progressBar');
+            const musicToggle = document.getElementById('musicToggle');
+            const nextButton = document.getElementById('nextButton');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            const birthdayVideo = document.getElementById('birthdayVideo');
+            const videoLoading = document.getElementById('videoLoading');
+            const playBtn = document.getElementById('playBtn');
+            const muteBtn = document.getElementById('muteBtn');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            
+            // ========== KONFIGURASI ==========
+            const wishText = `Untuk Evi Shinta Valentine Saragih,
+
+cie cieeeeeeee yang udah kepala 2 alias ke-20 ini, aku nyanyi (versi ngetik) tapi kau ikutin dalam hati aja...
+
+Happy Birthday Evi...
+Happy Birthday Evi...
+Happy Birthday 
+Happy Birthday 
+Happy Birthday Evi...
+
+
+🎉 SELAMAT ULANG TAHUN! 🎉
+
+ceilah udh 20 aja.. sudah di kepala 2, udh bisa pake lagu "sudah di kepala 2"
+Semoga di usia yang baru ini:
+
+• Kebahagiaan selalu menyertai setiap langkahmu
+• Cinta mengelilingi hari-harimu
+• Kesuksesan menjadi sahabat setiamu
+• Kesehatan menjadi tamu tetap dalam hidupmu
+
+aku ketemu kata kata estetik cok ingat ini ya....
+Setiap mimpi yang kamu impikan layak untuk diwujudkan.
+Setiap cita-cita yang kamu raih akan menjadi kenyataan.
+Dan setiap doa yang kamu panjatkan akan dikabulkan.
+
+Di usia 20 tahun ini,
+jadilah versi terbaik dari dirimu sendiri.
+Teruslah bersinar seperti bintang di langit malam.
+Teruslah tersenyum seperti matahari di pagi hari.
+Teruslah berjuang seperti pahlawan dalam ceritamu.
+
+Semoga tahun ini membawa:
+• Kebahagiaan yang tak terhingga
+• Cinta yang tulus dan abadi
+• Petualangan yang mengasyikkan
+• Pengalaman yang berharga
+• Dan semua impian yang menjadi kenyataan
+
+anjayyyyyyyyyyyyyyyy kasih paham bos
+
+pokoknya dari akuu
+Selamat ulang tahun yang ke-20!
+Selamat sudah di kepala 2 hiyahahahahahayyyy
+`;
+
+            let isPlaying = true;
+            let currentIndex = 0;
+            const typingSpeed = 30;
+            
+            // ========== FUNGSI ANIMASI HATI ==========
+            function create3DHearts() {
+                const heartCount = 30;
+                
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-3d';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = (i * 0.5) + 's';
+                    heart.style.animationDuration = (15 + Math.random() * 15) + 's';
+                    
+                    const size = Math.random() * 20 + 15;
+                    heart.style.width = size + 'px';
+                    heart.style.height = size + 'px';
+                    heart.style.background = getRandomPinkColor();
+                    
+                    floatingHearts.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, 30000);
+                }
+            }
+            
+            function getRandomPinkColor() {
+                const pinks = [
+                    '#ff3366', '#ff6699', '#ff99cc',
+                    '#ff66b2', '#ff3385', '#ff0080'
+                ];
+                return pinks[Math.floor(Math.random() * pinks.length)];
+            }
+            
+            // ========== FUNGSI KETIK OTOMATIS ==========
+            function typeWishText() {
+                if (currentIndex <= wishText.length) {
+                    wishTextDisplay.innerHTML = wishText.substring(0, currentIndex) + '<span class="wish-cursor"></span>';
+                    currentIndex++;
+                    
+                    const progress = (currentIndex / wishText.length) * 100;
+                    progressBar.style.width = progress + '%';
+                    
+                    setTimeout(typeWishText, typingSpeed);
+                } else {
+                    wishTextDisplay.innerHTML = wishText;
+                    wishTextDisplay.style.animation = 'none';
+                    setTimeout(() => {
+                        wishTextDisplay.style.animation = 'pulse 2s infinite';
+                    }, 100);
+                }
+            }
+            
+            // ========== FUNGSI MUSIK ==========
+            function initMusic() {
+                backgroundMusic.volume = 0.6;
+                
+                // Coba autoplay dengan interaksi user
+                setTimeout(() => {
+                    backgroundMusic.play().then(() => {
+                        musicToggle.textContent = '🔊';
+                        isPlaying = true;
+                        console.log('Musik berhasil diputar');
+                    }).catch(e => {
+                        console.log("Autoplay diblokir, klik tombol untuk memutar musik");
+                        musicToggle.textContent = '▶️';
+                        isPlaying = false;
+                    });
+                }, 1000);
+            }
+            
+            // ========== FUNGSI VIDEO ==========
+            function setupVideo() {
+                console.log('Mengatur video player...');
+                
+                // Setup video events
+                birthdayVideo.addEventListener('loadeddata', function() {
+                    console.log('Video berhasil dimuat!');
+                    videoLoading.style.display = 'none';
+                    birthdayVideo.style.display = 'block';
+                    
+                    // Auto play video (muted untuk menghindari autoplay policy)
+                    setTimeout(() => {
+                        birthdayVideo.muted = true;
+                        birthdayVideo.play().then(() => {
+                            console.log('Video berhasil diputar');
+                        }).catch(e => {
+                            console.log('Video tidak bisa autoplay, butuh interaksi user');
+                        });
+                    }, 500);
+                });
+                
+                birthdayVideo.addEventListener('error', function(e) {
+                    console.error('Error loading video:', e);
+                    videoLoading.innerHTML = `
+                        ❌ Video tidak dapat dimuat<br>
+                        <small>Pastikan file "evi.mp4" ada di folder yang sama</small>
+                        <br><br>
+                        <button onclick="retryVideo()" style="padding: 10px 20px; background: #ff0066; color: white; border: none; border-radius: 20px; cursor: pointer;">
+                            🔄 Coba Lagi
+                        </button>
+                    `;
+                });
+                
+                birthdayVideo.addEventListener('waiting', function() {
+                    videoLoading.style.display = 'flex';
+                });
+                
+                birthdayVideo.addEventListener('playing', function() {
+                    videoLoading.style.display = 'none';
+                });
+                
+                // Setup kontrol video
+                playBtn.addEventListener('click', function() {
+                    if (birthdayVideo.paused) {
+                        birthdayVideo.play();
+                        playBtn.innerHTML = '⏸️';
+                    } else {
+                        birthdayVideo.pause();
+                        playBtn.innerHTML = '▶️';
+                    }
+                });
+                
+                muteBtn.addEventListener('click', function() {
+                    if (birthdayVideo.muted) {
+                        birthdayVideo.muted = false;
+                        muteBtn.innerHTML = '🔊';
+                    } else {
+                        birthdayVideo.muted = true;
+                        muteBtn.innerHTML = '🔇';
+                    }
+                });
+                
+                fullscreenBtn.addEventListener('click', function() {
+                    const videoPlayer = document.querySelector('.video-player');
+                    if (videoPlayer.requestFullscreen) {
+                        videoPlayer.requestFullscreen();
+                    } else if (videoPlayer.webkitRequestFullscreen) {
+                        videoPlayer.webkitRequestFullscreen();
+                    } else if (videoPlayer.mozRequestFullScreen) {
+                        videoPlayer.mozRequestFullScreen();
+                    } else if (videoPlayer.msRequestFullscreen) {
+                        videoPlayer.msRequestFullscreen();
+                    }
+                });
+                
+                // Update tombol berdasarkan status video
+                birthdayVideo.addEventListener('play', function() {
+                    playBtn.innerHTML = '⏸️';
+                });
+                
+                birthdayVideo.addEventListener('pause', function() {
+                    playBtn.innerHTML = '▶️';
+                });
+                
+                birthdayVideo.addEventListener('volumechange', function() {
+                    muteBtn.innerHTML = birthdayVideo.muted ? '🔇' : '🔊';
+                });
+            }
+            
+            // Fungsi untuk retry video
+            window.retryVideo = function() {
+                videoLoading.innerHTML = 'Memuat ulang video...';
+                birthdayVideo.load();
+            };
+            
+            // ========== EVENT LISTENERS ==========
+            musicToggle.addEventListener('click', function() {
+                if (isPlaying) {
+                    backgroundMusic.pause();
+                    musicToggle.textContent = '🔇';
+                    isPlaying = false;
+                } else {
+                    backgroundMusic.play().then(() => {
+                        musicToggle.textContent = '🔊';
+                        isPlaying = true;
+                    }).catch(e => {
+                        console.log("Gagal memutar musik");
+                        musicToggle.textContent = '▶️';
+                    });
+                }
+            });
+            
+            nextButton.addEventListener('click', function() {
+                nextButton.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    nextButton.style.transform = '';
+                }, 200);
+                
+                // Simpan status dan redirect ke halaman heart animation
+                localStorage.setItem('completedWishPage', 'true');
+                window.location.href = 'halaman-selanjutnya.html';
+            });
+            
+            // ========== INISIALISASI ==========
+            // Mulai animasi
+            create3DHearts();
+            setTimeout(typeWishText, 1000);
+            initMusic();
+            setupVideo();
+            
+            // Buat hati baru setiap 20 detik
+            setInterval(create3DHearts, 20000);
+            
+            // Preload video
+            birthdayVideo.load();
+            
+            // Cek jika user sudah dari halaman sebelumnya
+            if (!localStorage.getItem('completedWishPage')) {
+                // Bisa tambahkan logika untuk redirect jika perlu
+            }
+            
+            // Debug info
+            console.log('Video source:', birthdayVideo.src);
+            console.log('File video: pe.mp4');
+        });
+    </script>
+</body>
+</html>

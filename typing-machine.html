@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evi Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #f8c555;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .text-display {
+            background-color: rgba(30, 30, 46, 0.8);
+            border: 2px solid #4a4a6d;
+            border-radius: 10px;
+            padding: 25px;
+            min-height: 200px;
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.4rem;
+            background-color: #f8c555;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        #lanjut {
+            background: linear-gradient(to right, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        #lanjut:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        #lanjut:active {
+            transform: translateY(1px);
+        }
+        
+        #skip {
+            background: linear-gradient(to right, #f44336, #d32f2f);
+            color: white;
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+            position: relative;
+        }
+        
+        #skip:disabled {
+            background: linear-gradient(to right, #666, #555);
+            color: #aaa;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        .skip-message {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ff9800;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        
+        .skip-message.show {
+            opacity: 1;
+        }
+        
+        .skip-message::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #ff9800 transparent transparent transparent;
+        }
+        
+        .info-panel {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #4a4a6d;
+            font-size: 1rem;
+            color: #aaa;
+        }
+        
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+        }
+        
+        .status-indicator.typing {
+            background-color: #4CAF50;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .status-indicator.waiting {
+            background-color: #ff9800;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        .cycle-counter {
+            font-size: 1.1rem;
+            color: #f8c555;
+        }
+        
+        .text-source {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: rgba(30, 30, 46, 0.6);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #aaa;
+        }
+        
+        .text-source h3 {
+            color: #f8c555;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        /* Modal untuk transisi */
+        .transition-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .transition-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .transition-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+        }
+        
+        .transition-title {
+            font-size: 3rem;
+            color: #f8c555;
+            margin-bottom: 30px;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .transition-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+        
+        .countdown {
+            font-size: 5rem;
+            color: #ff4081;
+            font-weight: bold;
+            margin: 30px 0;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #f8c555; }
+            to { text-shadow: 0 0 30px #ff4081, 0 0 40px #ff4081; }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .text-display {
+                font-size: 1.2rem;
+                min-height: 180px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .info-panel {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .transition-title {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Evi Birthday</h1>
+        
+        <div class="text-display" id="textDisplay"></div>
+        
+        <div class="buttons">
+            <button id="lanjut">Lanjut</button>
+            <button id="skip" disabled>
+                Skip
+                <div class="skip-message" id="skipMessage">Pencet lanjut dong sayang!</div>
+            </button>
+        </div>
+        
+        <div class="info-panel">
+            <div class="status">
+                <div class="status-indicator typing" id="statusIndicator"></div>
+                <span id="statusText">Sedang mengetik...</span>
+            </div>
+            <div class="cycle-counter">
+                Siklus: <span id="cycleCount">1</span>/<span id="maxCycles">3</span>
+            </div>
+        </div>
+        
+        <div class="text-source">
+            <h3>Teks yang diketik:</h3>
+            <div id="originalText">cìhùy adà yàng ulàng tàhùn<br>kè 20 nìch <br> tunggu sampe terketik 3x yah..</div>
+        </div>
+    </div>
+    
+    <!-- Modal Transisi ke Halaman 2 -->
+    <div class="transition-modal" id="transitionModal">
+        <div class="transition-content">
+            <h2 class="transition-title">Selamat Ulang Tahun!</h2>
+            <p class="transition-subtitle">Teks sudah selesai diketik. Siap untuk lanjut ke perayaan?</p>
+            <div class="countdown" id="countdown">5</div>
+            <p>Mengarahkan ke halaman ulang tahun...</p>
+            <button id="goNow" style="
+                margin-top: 20px;
+                padding: 15px 40px;
+                background: linear-gradient(45deg, #ff4081, #ff9800);
+                color: white;
+                border: none;
+                border-radius: 50px;
+                font-size: 1.2rem;
+                cursor: pointer;
+                font-weight: bold;
+            ">Langsung Pergi Sekarang!</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elemen DOM
+            const textDisplay = document.getElementById('textDisplay');
+            const lanjutBtn = document.getElementById('lanjut');
+            const skipBtn = document.getElementById('skip');
+            const skipMessage = document.getElementById('skipMessage');
+            const statusIndicator = document.getElementById('statusIndicator');
+            const statusText = document.getElementById('statusText');
+            const cycleCount = document.getElementById('cycleCount');
+            const maxCycles = document.getElementById('maxCycles');
+            const transitionModal = document.getElementById('transitionModal');
+            const countdownElement = document.getElementById('countdown');
+            const goNowBtn = document.getElementById('goNow');
+            
+            // Teks yang akan diketik (sesuai permintaan)
+            const originalText = "cìhùy adà yàng ulàng tàhùn\nkè 20 nìch";
+            
+            // Variabel kontrol
+            let currentIndex = 0;
+            let isTyping = false;
+            let typingSpeed = 80; // Kecepatan ketik (ms per karakter)
+            let currentCycle = 1;
+            const totalCycles = 3; // Jumlah pengulangan teks
+            let countdownTimer;
+            let countdownValue = 5;
+            
+            // Fungsi untuk mengetik teks secara otomatis
+            function typeText() {
+                if (currentIndex <= originalText.length) {
+                    // Tampilkan teks yang sudah diketik
+                    textDisplay.innerHTML = originalText.substring(0, currentIndex) + '<span class="cursor"></span>';
+                    currentIndex++;
+                    
+                    // Lanjutkan ketik setelah jeda
+                    setTimeout(typeText, typingSpeed);
+                } else {
+                    // Selesai mengetik
+                    isTyping = false;
+                    statusIndicator.className = 'status-indicator waiting';
+                    statusText.textContent = 'Menunggu...';
+                    
+                    // Aktifkan tombol skip hanya setelah selesai mengetik
+                    skipBtn.disabled = false;
+                    
+                    // Reset untuk siklus berikutnya setelah jeda
+                    setTimeout(() => {
+                        if (currentCycle < totalCycles) {
+                            currentCycle++;
+                            cycleCount.textContent = currentCycle;
+                            resetAndType();
+                        } else {
+                            // Setelah semua siklus selesai
+                            statusText.textContent = 'Selesai mengetik';
+                            lanjutBtn.textContent = 'Ulangi';
+                            skipBtn.disabled = true;
+                            
+                            // Tampilkan modal transisi setelah 1 detik
+                            setTimeout(showTransitionModal, 1000);
+                        }
+                    }, 1500);
+                }
+            }
+            
+            // Fungsi untuk mereset dan memulai ulang pengetikan
+            function resetAndType() {
+                currentIndex = 0;
+                isTyping = true;
+                statusIndicator.className = 'status-indicator typing';
+                statusText.textContent = 'Sedang mengetik...';
+                skipBtn.disabled = true;
+                typeText();
+            }
+            
+            // Fungsi untuk menampilkan pesan skip
+            function showSkipMessage() {
+                skipMessage.classList.add('show');
+                setTimeout(() => {
+                    skipMessage.classList.remove('show');
+                }, 2000);
+            }
+            
+            // Fungsi untuk menampilkan modal transisi
+            function showTransitionModal() {
+                transitionModal.classList.add('active');
+                countdownValue = 5;
+                countdownElement.textContent = countdownValue;
+                
+                // Mulai countdown
+                countdownTimer = setInterval(() => {
+                    countdownValue--;
+                    countdownElement.textContent = countdownValue;
+                    
+                    if (countdownValue <= 0) {
+                        clearInterval(countdownTimer);
+                        redirectToBirthdayPage();
+                    }
+                }, 1000);
+            }
+            
+            // Fungsi untuk mengarahkan ke halaman ulang tahun
+            function redirectToBirthdayPage() {
+                // Simpan status bahwa user sudah menyelesaikan halaman pertama
+                localStorage.setItem('completedTypingPage', 'true');
+                
+                // Redirect ke halaman ulang tahun
+                window.location.href = 'birthday-animation.html';
+            }
+            
+            // Event listener untuk tombol "Lanjut"
+            lanjutBtn.addEventListener('click', function() {
+                if (currentCycle >= totalCycles && !isTyping) {
+                    // Jika sudah selesai semua siklus, tampilkan modal transisi
+                    showTransitionModal();
+                    return;
+                }
+                
+                if (!isTyping) {
+                    resetAndType();
+                }
+            });
+            
+            // Event listener untuk tombol "Skip"
+            skipBtn.addEventListener('click', function() {
+                if (skipBtn.disabled) {
+                    // Tombol skip tidak bisa ditekan, tampilkan pesan
+                    showSkipMessage();
+                } else {
+                    // Skip ke akhir teks jika tombol aktif
+                    currentIndex = originalText.length;
+                    textDisplay.innerHTML = originalText + '<span class="cursor"></span>';
+                    skipBtn.disabled = true;
+                    
+                    // Jika ini siklus terakhir, tampilkan modal transisi
+                    if (currentCycle >= totalCycles) {
+                        setTimeout(() => {
+                            showTransitionModal();
+                        }, 1000);
+                    }
+                }
+            });
+            
+            // Event listener untuk tombol "Langsung Pergi Sekarang"
+            goNowBtn.addEventListener('click', function() {
+                clearInterval(countdownTimer);
+                redirectToBirthdayPage();
+            });
+            
+            // Tampilkan jumlah maksimal siklus
+            maxCycles.textContent = totalCycles;
+            
+            // Mulai mengetik otomatis saat halaman dimuat
+            setTimeout(() => {
+                resetAndType();
+            }, 500);
+            
+            // Cek jika user kembali dari halaman kedua
+            if (localStorage.getItem('completedTypingPage') === 'true') {
+                // Reset status jika ingin mengulang dari awal
+                localStorage.removeItem('completedTypingPage');
+            }
+        });
+    </script>
+</body>
+</html>

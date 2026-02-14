@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ Happy Birthday Evi Shinta ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+      overflow: hidden;
+      font-family: 'Poppins', 'Arial', sans-serif;
+    }
+    
+    canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(10, 10, 20, 0.3);
+      cursor: pointer;
+      z-index: 1;
+    }
+    
+    /* Overlay dengan efek lebih estetik */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0f 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .overlay::before {
+      content: '❤️';
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      font-size: 4rem;
+      opacity: 0.1;
+      animation: floatAround 20s infinite;
+    }
+    
+    .overlay::after {
+      content: '🌸';
+      position: absolute;
+      bottom: 10%;
+      right: 10%;
+      font-size: 4rem;
+      opacity: 0.1;
+      animation: floatAround 15s infinite reverse;
+    }
+    
+    @keyframes floatAround {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(30px, 20px) rotate(10deg); }
+      50% { transform: translate(10px, 50px) rotate(-5deg); }
+      75% { transform: translate(-20px, 30px) rotate(8deg); }
+    }
+    
+    .overlay h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #ff99cc, #ff66b2, #ff3399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(255, 51, 153, 0.5);
+      animation: glowPulse 3s infinite;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    
+    @keyframes glowPulse {
+      0%, 100% { filter: drop-shadow(0 0 20px #ff3399); }
+      50% { filter: drop-shadow(0 0 40px #ff66cc); }
+    }
+    
+    .overlay p {
+      font-size: 1.4rem;
+      margin-bottom: 40px;
+      max-width: 600px;
+      line-height: 1.8;
+      color: #e0e0e0;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .start-button {
+      padding: 22px 60px;
+      font-size: 2rem;
+      background: linear-gradient(45deg, #ff66b2, #ff3388, #ff0066);
+      border: none;
+      border-radius: 60px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 
+        0 10px 30px rgba(255, 0, 102, 0.4),
+        0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+      animation: pulseGlow 2s infinite;
+      letter-spacing: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .start-button::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+      animation: rotate 10s linear infinite;
+    }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .start-button:hover {
+      transform: scale(1.15) translateY(-5px);
+      box-shadow: 
+        0 20px 40px rgba(255, 0, 102, 0.6),
+        0 0 0 3px rgba(255, 255, 255, 0.3) inset;
+    }
+    
+    @keyframes pulseGlow {
+      0%, 100% { 
+        box-shadow: 0 10px 30px rgba(255, 0, 102, 0.4),
+                    0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+      }
+      50% { 
+        box-shadow: 0 20px 50px rgba(255, 0, 102, 0.8),
+                    0 0 0 4px rgba(255, 255, 255, 0.4) inset;
+      }
+    }
+    
+    /* Kontrol musik dengan desain lebih cantik */
+    .music-controls {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    
+    .music-controls.show {
+      opacity: 1;
+    }
+    
+    .music-btn {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff88cc, #ff44aa);
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: 
+        0 8px 25px rgba(255, 0, 102, 0.5),
+        0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+    }
+    
+    .music-btn:hover {
+      transform: scale(1.2) rotate(15deg);
+      box-shadow: 0 15px 35px rgba(255, 0, 102, 0.7);
+    }
+    
+    /* Status text dengan desain elegan */
+    .status-text {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      z-index: 100;
+      color: white;
+      font-size: 1.1rem;
+      background: rgba(20, 20, 30, 0.7);
+      padding: 12px 25px;
+      border-radius: 50px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.5px;
+    }
+    
+    .status-text.show {
+      opacity: 1;
+    }
+    
+    /* Birthday message dengan efek lebih glamor */
+    .birthday-message-container {
+      position: fixed;
+      bottom: 120px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+    
+    .birthday-word {
+      font-size: 5rem;
+      font-weight: 800;
+      color: white;
+      margin: 5px 0;
+      opacity: 0;
+      transform: translateY(-100px) scale(0.8);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 0 30px currentColor);
+      letter-spacing: 4px;
+    }
+    
+    .birthday-word.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    
+    /* Warna yang lebih cantik untuk setiap kata */
+    .happy {
+      background: linear-gradient(45deg, #ff99ff, #ff66cc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 40px #ff66cc;
+    }
+    
+    .birthday {
+      background: linear-gradient(45deg, #66ccff, #3399ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 40px #3399ff;
+    }
+    
+    .evi {
+      background: linear-gradient(45deg, #ffcc66, #ffaa00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 5.5rem;
+      text-shadow: 0 0 40px #ffaa00;
+    }
+    
+    .birthday-word.shine {
+      animation: shineEffect 2s infinite alternate;
+    }
+    
+    @keyframes shineEffect {
+      0% {
+        filter: drop-shadow(0 0 30px currentColor);
+        transform: scale(1);
+      }
+      100% {
+        filter: drop-shadow(0 0 60px currentColor) drop-shadow(0 0 90px currentColor);
+        transform: scale(1.08);
+      }
+    }
+    
+    /* Instruksi klik dengan desain yang lebih menarik */
+    .click-instruction {
+      position: fixed;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 1.3rem;
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      transition: all 0.5s ease;
+      background: rgba(255, 51, 102, 0.2);
+      padding: 15px 35px;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 51, 153, 0.4);
+      animation: floatBounce 3s infinite;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(255, 0, 102, 0.2);
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    
+    .click-instruction.show {
+      opacity: 1;
+    }
+    
+    @keyframes floatBounce {
+      0%, 100% { 
+        transform: translateX(-50%) translateY(0);
+        box-shadow: 0 10px 30px rgba(255, 0, 102, 0.2);
+      }
+      50% { 
+        transform: translateX(-50%) translateY(-10px);
+        box-shadow: 0 20px 40px rgba(255, 0, 102, 0.4);
+      }
+    }
+    
+    /* Tombol Lanjut dengan desain lebih estetik */
+    .next-button {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 35px;
+      font-size: 1.2rem;
+      border-radius: 40px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 0, 102, 0.15);
+      color: white;
+      cursor: pointer;
+      z-index: 60;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(10px);
+      letter-spacing: 2px;
+      font-weight: 500;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+    
+    .next-button::before {
+      content: '✨';
+      margin-right: 10px;
+      opacity: 0.8;
+    }
+    
+    .next-button::after {
+      content: '✨';
+      margin-left: 10px;
+      opacity: 0.8;
+    }
+    
+    .next-button:hover {
+      background: rgba(255, 0, 102, 0.4);
+      transform: translateX(-50%) scale(1.1);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 10px 30px rgba(255, 0, 102, 0.5);
+    }
+    
+    .next-button.show {
+      opacity: 1;
+    }
+    
+    /* Efek partikel floating yang lebih cantik */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 5;
+      animation: floatUp 4s ease-out forwards;
+      filter: drop-shadow(0 0 10px currentColor);
+    }
+    
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.3);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+        transform: translateY(-30px) rotate(20deg) scale(1);
+      }
+      80% {
+        opacity: 0.6;
+        transform: translateY(-150px) rotate(40deg) scale(1.2);
+      }
+      100% {
+        transform: translateY(-200px) rotate(60deg) scale(0.5);
+        opacity: 0;
+      }
+    }
+    
+    /* Responsive design yang lebih baik */
+    @media (max-width: 768px) {
+      .birthday-word {
+        font-size: 3.5rem;
+      }
+      
+      .evi {
+        font-size: 4rem;
+      }
+      
+      .overlay h1 {
+        font-size: 2.8rem;
+      }
+      
+      .overlay p {
+        font-size: 1.1rem;
+        padding: 15px 20px;
+      }
+      
+      .start-button {
+        padding: 18px 40px;
+        font-size: 1.6rem;
+      }
+      
+      .click-instruction {
+        font-size: 1rem;
+        padding: 12px 25px;
+        width: 90%;
+      }
+      
+      .music-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+      }
+      
+      .status-text {
+        font-size: 0.9rem;
+        padding: 8px 18px;
+      }
+      
+      .next-button {
+        padding: 10px 25px;
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .birthday-word {
+        font-size: 2.5rem;
+      }
+      
+      .evi {
+        font-size: 3rem;
+      }
+      
+      .overlay h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Overlay untuk memulai dengan desain baru -->
+  <div class="overlay" id="overlay">
+    <h1>✨ Untuk Evi Shinta ✨</h1>
+    <p>🌹 Selamat datang di kejutan spesial!<br>
+    Klik tombol di bawah untuk memulai animasi hati yang ajaib.<br>
+    Setelahnya, klik di tengah hati untuk melihat pesan birthday.</p>
+    <button class="start-button" id="startButton">
+      💖 Mulai Kejutan 💖
+    </button>
+    <p style="margin-top: 40px; font-size: 1rem; color: #aaa; background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 30px;">
+      ✨ Musik akan diputar otomatis • Klik hati untuk kejutan ✨
+    </p>
+  </div>
+
+  <!-- Tombol Lanjut dengan desain baru -->
+  <button class="next-button" id="nextButton">
+    LANJUT
+  </button>
+  
+  <!-- Canvas untuk animasi heart (TIDAK DIUBAH) -->
+  <canvas id="heart"></canvas>
+  
+  <!-- Container untuk pesan birthday -->
+  <div class="birthday-message-container" id="birthdayMessageContainer">
+    <div class="birthday-word happy" id="happyWord">HAPPY</div>
+    <div class="birthday-word birthday" id="birthdayWord">BIRTHDAY</div>
+    <div class="birthday-word evi" id="eviWord">EVIIIII SHINTA</div>
+  </div>
+  
+  <!-- Instruksi klik dengan desain baru -->
+  <div class="click-instruction" id="clickInstruction">
+    ✨ Klik di tengah hati untuk kejutan spesial ✨
+  </div>
+  
+  <!-- Kontrol musik dengan desain baru -->
+  <div class="music-controls" id="musicControls">
+    <button class="music-btn" id="musicToggle">🔊</button>
+  </div>
+  
+  <!-- Status teks dengan desain baru -->
+  <div class="status-text" id="statusText">
+    ✨ Musik siap diputar • Animasi menanti ✨
+  </div>
+  
+  <!-- Audio untuk Lagu -->
+  <audio id="backgroundMusic" loop>
+    <source src="hbd lembut.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung elemen audio.
+  </audio>
+  
+  <script>
+    // ===== VARIABEL GLOBAL =====
+    const overlay = document.getElementById('overlay');
+    const startButton = document.getElementById('startButton');
+    const musicControls = document.getElementById('musicControls');
+    const musicToggle = document.getElementById('musicToggle');
+    const statusText = document.getElementById('statusText');
+    const backgroundMusic = document.getElementById('backgroundMusic');
+    const clickInstruction = document.getElementById('clickInstruction');
+    const birthdayMessageContainer = document.getElementById('birthdayMessageContainer');
+    const happyWord = document.getElementById('happyWord');
+    const birthdayWord = document.getElementById('birthdayWord');
+    const eviWord = document.getElementById('eviWord');
+    const nextButton = document.getElementById('nextButton');
+
+    let isMusicPlaying = false;
+    let hasUserInteracted = false;
+    let animationStarted = false;
+    let isMessageShowing = false;
+
+    // ===== SETUP MUSIK =====
+    backgroundMusic.volume = 0.7;
+    
+    // ===== EVENT LISTENERS =====
+    startButton.addEventListener('click', function() {
+      hasUserInteracted = true;
+      overlay.style.display = 'none';
+      musicControls.classList.add('show');
+      statusText.classList.add('show');
+      
+      setTimeout(() => {
+        clickInstruction.classList.add('show');
+      }, 2000);
+      
+      startMusic();
+      
+      if (typeof init === 'function') {
+        animationStarted = true;
+        init();
+      }
+      
+      // Buat partikel sambutan
+      createWelcomeParticles();
+    });
+    
+    musicToggle.addEventListener('click', function() {
+      if (isMusicPlaying) {
+        pauseMusic();
+      } else {
+        startMusic();
+      }
+    });
+    
+    // ===== FUNGSI UNTUK MEMBUAT PARTIKEL SAMBUTAN =====
+    function createWelcomeParticles() {
+      const particles = ['❤️', '💖', '💗', '🌸', '🌹', '✨', '⭐', '💫'];
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          createParticle(particles[Math.floor(Math.random() * particles.length)]);
+        }, i * 100);
+      }
+    }
+    
+    function createParticle(emoji) {
+      const particle = document.createElement('div');
+      particle.className = 'floating-particle';
+      particle.textContent = emoji;
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.bottom = '0';
+      particle.style.fontSize = (20 + Math.random() * 30) + 'px';
+      particle.style.color = `hsl(${Math.random() * 360}, 80%, 70%)`;
+      
+      document.body.appendChild(particle);
+      
+      setTimeout(() => {
+        if (particle.parentNode) {
+          particle.remove();
+        }
+      }, 4000);
+    }
+    
+    // ===== FUNGSI UNTUK MENAMPILKAN PESAN =====
+    function showBirthdayMessage() {
+      if (isMessageShowing) return;
+      
+      isMessageShowing = true;
+      
+      // Reset semua kata
+      happyWord.classList.remove('show', 'shine');
+      birthdayWord.classList.remove('show', 'shine');
+      eviWord.classList.remove('show', 'shine');
+      
+      // Tampilkan kata satu per satu dengan timing yang lebih dramatis
+      setTimeout(() => {
+        happyWord.classList.add('show');
+        
+        setTimeout(() => {
+          birthdayWord.classList.add('show');
+          
+          setTimeout(() => {
+            eviWord.classList.add('show');
+            
+            // Tambahkan efek shine setelah semua muncul
+            setTimeout(() => {
+              happyWord.classList.add('shine');
+              birthdayWord.classList.add('shine');
+              eviWord.classList.add('shine');
+              
+              // Tambahkan efek partikel yang lebih meriah
+              createHeartEffects();
+            }, 500);
+          }, 600);
+        }, 600);
+      }, 100);
+      
+      // Sembunyikan pesan setelah beberapa detik
+      setTimeout(() => {
+        hideBirthdayMessage();
+      }, 6000);
+    }
+    
+    function hideBirthdayMessage() {
+      happyWord.classList.remove('show', 'shine');
+      birthdayWord.classList.remove('show', 'shine');
+      eviWord.classList.remove('show', 'shine');
+      
+      setTimeout(() => {
+        isMessageShowing = false;
+      }, 1000);
+    }
+    
+    function createHeartEffects() {
+      // Tambahkan partikel hati dan bunga yang lebih banyak
+      const effects = ['❤️', '💖', '💗', '💘', '💝', '🌸', '🌹', '🌺', '✨', '⭐'];
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          createParticle(effects[Math.floor(Math.random() * effects.length)]);
+        }, i * 80);
+      }
+    }
+    
+    // ===== FUNGSI MUSIK =====
+    function startMusic() {
+      if (!hasUserInteracted) return;
+      
+      backgroundMusic.play().then(() => {
+        isMusicPlaying = true;
+        musicToggle.textContent = '🔊';
+        statusText.textContent = '✨ Musik sedang diputar • Animasi aktif ✨';
+      }).catch(error => {
+        console.log('Gagal memutar musik:', error);
+        musicToggle.textContent = '🔇';
+        statusText.textContent = '❌ Klik tombol untuk memutar musik ❌';
+      });
+    }
+    
+    function pauseMusic() {
+      backgroundMusic.pause();
+      isMusicPlaying = false;
+      musicToggle.textContent = '🔇';
+      statusText.textContent = '⏸️ Musik dijeda • Animasi aktif ⏸️';
+    }
+    
+    // ===== DETECT CLICK ON HEART AREA =====
+    function handleCanvasClick(event) {
+      if (!animationStarted) return;
+      
+      const canvas = document.getElementById('heart');
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2.2;
+      const distance = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+      
+      if (distance < 150) {
+        showBirthdayMessage();
+        createClickEffect(centerX, centerY);
+        
+        // Buat partikel saat klik
+        for (let i = 0; i < 15; i++) {
+          setTimeout(() => {
+            createParticle(['❤️', '💖', '✨', '⭐'][Math.floor(Math.random() * 4)]);
+          }, i * 50);
+        }
+        
+        // Update instruksi dengan animasi
+        clickInstruction.textContent = '✨ Pesan spesial muncul! ✨';
+        clickInstruction.style.background = 'rgba(255, 105, 180, 0.3)';
+        clickInstruction.style.borderColor = '#ff69b4';
+        
+        setTimeout(() => {
+          clickInstruction.textContent = '✨ Klik lagi di hati untuk kejutan baru ✨';
+          clickInstruction.style.background = 'rgba(255, 51, 102, 0.2)';
+          clickInstruction.style.borderColor = 'rgba(255, 51, 153, 0.4)';
+        }, 2500);
+      }
+    }
+    
+    function createClickEffect(x, y) {
+      const canvas = document.getElementById('heart');
+      const ctx = canvas.getContext('2d');
+      
+      ctx.save();
+      
+      let radius = 5;
+      const maxRadius = 150;
+      
+      const pulseEffect = () => {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 105, 180, ${1 - radius/maxRadius})`;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.arc(x, y, radius * 0.7, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 182, 193, ${1 - radius/maxRadius})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        
+        radius += 6;
+        
+        if (radius < maxRadius) {
+          requestAnimationFrame(pulseEffect);
+        } else {
+          ctx.restore();
+        }
+      };
+      
+      pulseEffect();
+    }
+    
+    // ===== HEART ANIMATION CODE (TIDAK DIUBAH) =====
+    window.requestAnimationFrame =
+      window.__requestAnimationFrame ||
+      window.requestAnimationFrame ||
+      window.webkitRequestAnimationFrame ||
+      window.mozRequestAnimationFrame ||
+      window.oRequestAnimationFrame ||
+      window.msRequestAnimationFrame ||
+      (function () {
+        return function (callback, element) {
+          var lastTime = element.__lastTime || 0;
+          var currTime = Date.now();
+          var timeToCall = Math.max(1, 33 - (currTime - lastTime));
+          window.setTimeout(callback, timeToCall);
+          element.__lastTime = currTime + timeToCall;
+        };
+      })();
+
+    window.isDevice = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(
+      (navigator.userAgent || navigator.vendor || window.opera).toLowerCase()
+    );
+
+    var loaded = false;
+
+    var init = function () {
+      if (loaded) return;
+      loaded = true;
+      var mobile = window.isDevice;
+      var koef = mobile ? 0.5 : 1;
+      var canvas = document.getElementById("heart");
+      var ctx = canvas.getContext("2d");
+      var width = (canvas.width = koef * innerWidth);
+      var height = (canvas.height = koef * innerHeight);
+      var rand = Math.random;
+
+      ctx.fillStyle = "rgba(0,0,0,1)";
+      ctx.fillRect(0, 0, width, height);
+
+      canvas.addEventListener('click', handleCanvasClick);
+
+      var heartPosition = function (rad) {
+        return [
+          Math.pow(Math.sin(rad), 3),
+          -(
+            15 * Math.cos(rad) -
+            5 * Math.cos(2 * rad) -
+            2 * Math.cos(3 * rad) -
+            Math.cos(4 * rad)
+          ),
+        ];
+      };
+
+      var scaleAndTranslate = function (pos, sx, sy, dx, dy) {
+        return [dx + pos[0] * sx, dy + pos[1] * sy];
+      };
+
+      window.addEventListener("resize", function () {
+        width = canvas.width = koef * innerWidth;
+        height = canvas.height = koef * innerHeight;
+        ctx.fillStyle = "rgba(0,0,0,1)";
+        ctx.fillRect(0, 0, width, height);
+      });
+
+      var traceCount = mobile ? 20 : 50;
+      var pointsOrigin = [];
+      var dr = mobile ? 0.3 : 0.1;
+      for (var i = 0; i < Math.PI * 2; i += dr)
+        pointsOrigin.push(scaleAndTranslate(heartPosition(i), 310, 19, 0, 0)); 
+      for (var i = 0; i < Math.PI * 2; i += dr)
+        pointsOrigin.push(scaleAndTranslate(heartPosition(i), 250, 15, 0, 0)); 
+      for (var i = 0; i < Math.PI * 2; i += dr)
+        pointsOrigin.push(scaleAndTranslate(heartPosition(i), 190, 11, 0, 0)); 
+
+      var heartPointsCount = pointsOrigin.length;
+      var targetPoints = [];
+
+      var pulse = function (kx, ky) {
+        for (var i = 0; i < pointsOrigin.length; i++) {
+          targetPoints[i] = [
+            kx * pointsOrigin[i][0] + width / 2,
+            ky * pointsOrigin[i][1] + height / 2.2,
+          ];
+        }
+      };
+
+      var e = [];
+      for (var i = 0; i < heartPointsCount; i++) {
+        var x = rand() * width;
+        var y = rand() * height;
+        e[i] = {
+          vx: 0,
+          vy: 0,
+          R: 2,
+          speed: rand() + 5,
+          q: ~~(rand() * heartPointsCount),
+          D: 2 * (i % 2) - 1,
+          force: 0.2 * rand() + 0.7,
+          f: "rgba(51, 204, 255, 0.7)",
+          trace: Array.from({ length: traceCount }, () => ({ x, y })),
+        };
+      }
+
+      var config = { traceK: 0.4, timeDelta: 0.6 };
+      var time = 0;
+
+      var loop = function () {
+        var n = -Math.cos(time);
+        pulse((1 + n) * 0.5, (1 + n) * 0.5);
+        time += (Math.sin(time) < 0 ? 9 : n > 0.8 ? 0.2 : 1) * config.timeDelta;
+
+        ctx.fillStyle = "rgba(0,0,0,.1)";
+        ctx.fillRect(0, 0, width, height);
+
+        for (var i = e.length; i--; ) {
+          var u = e[i];
+          var q = targetPoints[u.q];
+          var dx = u.trace[0].x - q[0];
+          var dy = u.trace[0].y - q[1];
+          var length = Math.sqrt(dx * dx + dy * dy);
+
+          if (length < 10) {
+            if (rand() > 0.95) {
+              u.q = ~~(rand() * heartPointsCount);
+            } else {
+              if (rand() > 0.99) u.D *= -1;
+              u.q = (u.q + u.D) % heartPointsCount;
+              if (u.q < 0) u.q += heartPointsCount;
+            }
+          }
+
+          u.vx += (-dx / length) * u.speed;
+          u.vy += (-dy / length) * u.speed;
+          u.trace[0].x += u.vx;
+          u.trace[0].y += u.vy;
+          u.vx *= u.force;
+          u.vy *= u.force;
+
+          for (var k = 0; k < u.trace.length - 1; k++) {
+            var T = u.trace[k];
+            var N = u.trace[k + 1];
+            N.x -= config.traceK * (N.x - T.x);
+            N.y -= config.traceK * (N.y - T.y);
+          }
+
+          ctx.fillStyle = u.f;
+          u.trace.forEach((t) => ctx.fillRect(t.x, t.y, 1, 1));
+        }
+
+        window.requestAnimationFrame(loop, canvas);
+      };
+
+      loop();
+    };
+
+    // ===== INISIALISASI =====
+    document.addEventListener("DOMContentLoaded", function() {
+      console.log("✨ Halaman siap! ✨");
+      
+      backgroundMusic.load();
+      
+      backgroundMusic.addEventListener('error', function(e) {
+        console.error('Error loading audio:', e);
+        statusText.textContent = '❌ File musik tidak ditemukan ❌';
+      });
+      
+      backgroundMusic.addEventListener('loadeddata', function() {
+        console.log('✨ Musik berhasil dimuat! ✨');
+      });
+    });
+    
+    // ===== HANDLE PAGE VISIBILITY =====
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden && isMusicPlaying) {
+        pauseMusic();
+      }
+    });
+    
+    // ===== FALLBACK =====
+    document.addEventListener('click', function(event) {
+      if (!hasUserInteracted && !overlay.contains(event.target)) {
+        startButton.click();
+      }
+    });
+  </script>
+</body>
+</html>

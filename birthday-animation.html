@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday EVI SHINTA VALENTINE SARAGIH</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, 
+                #FFC2D1 0%, 
+                #FFB7C5 25%, 
+                #FFACC7 50%, 
+                #FFA0C9 75%, 
+                #FF95CB 100%);
+            color: #8A2D5E;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Background Animasi yang Lembut */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        /* Balon Estetik */
+        .floating-balloon {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            border-radius: 50%;
+            animation: floatUp 25s linear infinite;
+            opacity: 0.8;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+        }
+        
+        .floating-balloon:before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 120px;
+            background: linear-gradient(to bottom, 
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(255, 255, 255, 0.4) 100%);
+            bottom: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-200px) translateX(calc(var(--x-move) * 100px)) rotate(20deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+        
+        /* Container Utama */
+        .birthday-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        /* Judul Utama yang Elegant */
+        .main-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #B8336A;
+            text-shadow: 2px 2px 4px rgba(182, 51, 106, 0.2);
+            letter-spacing: 2px;
+            position: relative;
+            padding: 25px 50px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 
+                0 15px 35px rgba(184, 51, 106, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            animation: titleGlow 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            0% { 
+                box-shadow: 
+                    0 15px 35px rgba(184, 51, 106, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            }
+            100% { 
+                box-shadow: 
+                    0 20px 45px rgba(184, 51, 106, 0.2),
+                    0 0 30px rgba(255, 105, 180, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            }
+        }
+        
+        /* Nama Birthday Person */
+        .name-display {
+            font-size: 3.2rem;
+            font-weight: 600;
+            margin: 40px 0 60px;
+            color: #7A1C4A;
+            animation: slideIn 1.5s ease-out;
+            padding: 30px 50px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.25) 0%, 
+                rgba(255, 255, 255, 0.15) 100%);
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 40px rgba(122, 28, 74, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        
+        .name-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 182, 193, 0.2) 30%,
+                transparent 60%
+            );
+            transform: rotate(45deg);
+            animation: shine 12s linear infinite;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(45deg) translateX(-100%) translateY(-100%); }
+            100% { transform: rotate(45deg) translateX(100%) translateY(100%); }
+        }
+        
+        /* Cake Container yang Minimalis */
+        .cake-container {
+            position: relative;
+            width: 500px;
+            height: 280px;
+            margin: 30px auto;
+            perspective: 1000px;
+        }
+        
+        .cake {
+            position: absolute;
+            width: 400px;
+            height: 150px;
+            background: linear-gradient(to bottom, 
+                #FFE4E6 0%, 
+                #FFD6E0 20%,
+                #FFC8DA 40%,
+                #FFBBD5 60%,
+                #FFADC9 80%,
+                #FF9FBE 100%);
+            border-radius: 25px 25px 0 0;
+            bottom: 50px;
+            left: 50px;
+            box-shadow: 
+                0 10px 30px rgba(255, 159, 190, 0.4),
+                inset 0 10px 20px rgba(255, 255, 255, 0.5);
+            transform: perspective(600px) rotateX(10deg);
+            z-index: 2;
+        }
+        
+        .cake-top {
+            position: absolute;
+            width: 430px;
+            height: 35px;
+            background: linear-gradient(to bottom, #FF9FBE, #FF7BA9, #FF5A94);
+            border-radius: 50%;
+            bottom: 185px;
+            left: 35px;
+            box-shadow: 
+                0 8px 15px rgba(0, 0, 0, 0.2),
+                inset 0 8px 15px rgba(255, 255, 255, 0.3);
+            z-index: 3;
+        }
+        
+        .cake-middle {
+            position: absolute;
+            width: 410px;
+            height: 25px;
+            background: linear-gradient(to bottom, #FF5A94, #FF3D7F, #E91E63);
+            border-radius: 15px 15px 0 0;
+            bottom: 150px;
+            left: 45px;
+            box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+        
+        /* Lilin Container */
+        .candles-container {
+            position: absolute;
+            bottom: 190px;
+            left: 0;
+            width: 500px;
+            height: 80px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            z-index: 4;
+        }
+        
+        .candle {
+            width: 10px;
+            height: 50px;
+            background: linear-gradient(to bottom, 
+                #FFFFFF 0%, 
+                #FFF0F5 30%,
+                #FFE4EC 60%,
+                #FFD9E3 100%);
+            border-radius: 5px;
+            position: relative;
+            animation: candleFloat 4s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.1s);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        
+        .candle:nth-child(odd) {
+            height: 55px;
+        }
+        
+        .candle:nth-child(even) {
+            height: 45px;
+        }
+        
+        .flame {
+            position: absolute;
+            width: 16px;
+            height: 32px;
+            background: linear-gradient(to bottom, 
+                #FFECB3 0%,
+                #FFD54F 30%,
+                #FFB300 60%,
+                #FF8F00 90%,
+                transparent 100%);
+            border-radius: 50% 50% 15% 15%;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flameFlicker 0.4s infinite alternate;
+            filter: blur(2px) brightness(1.2);
+            z-index: 5;
+        }
+        
+        @keyframes candleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(0.5deg); }
+        }
+        
+        @keyframes flameFlicker {
+            0%, 100% { 
+                transform: translateX(-50%) scale(1) rotate(0deg); 
+                opacity: 0.8; 
+            }
+            25% { 
+                transform: translateX(-50%) scale(1.08) rotate(-2deg); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: translateX(-50%) scale(1.04) rotate(2deg); 
+                opacity: 0.9; 
+            }
+            75% { 
+                transform: translateX(-50%) scale(1.12) rotate(-1deg); 
+                opacity: 1; 
+            }
+        }
+        
+        /* Bunga Kelopak */
+        .petal {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(135deg, #FFB6C1, #FFC0CB);
+            border-radius: 50% 0 50% 50%;
+            transform: rotate(45deg);
+            opacity: 0.7;
+            animation: petalFall 20s linear infinite;
+            z-index: 1;
+            filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.05));
+        }
+        
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg) translateX(calc(var(--x-move) * 100px));
+                opacity: 0;
+            }
+        }
+        
+        /* Button Next yang Elegan */
+        .next-button {
+            margin-top: 50px;
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, 
+                #FF5A94 0%, 
+                #E91E63 50%, 
+                #C2185B 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 10px 25px rgba(233, 30, 99, 0.3),
+                0 5px 15px rgba(194, 24, 91, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        .next-button::before {
+            content: '✨ Lanjut ke Wish Spesial ✨';
+        }
+        
+        .next-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 35px rgba(233, 30, 99, 0.4),
+                0 10px 20px rgba(194, 24, 91, 0.3);
+            background: linear-gradient(135deg, 
+                #FF7BA9 0%, 
+                #FF4081 50%, 
+                #D81B60 100%);
+        }
+        
+        .next-button:active {
+            transform: translateY(2px);
+        }
+        
+        .next-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            transition: 0.5s;
+        }
+        
+        .next-button:hover::after {
+            left: 100%;
+        }
+        
+        /* Kontrol Musik */
+        .music-controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+        
+        .music-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF5A94, #E91E63);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.2),
+                0 5px 15px rgba(233, 30, 99, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 
+                0 12px 25px rgba(0, 0, 0, 0.3),
+                0 8px 20px rgba(233, 30, 99, 0.5);
+        }
+        
+        /* Pesan Ucapan */
+        .birthday-message {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(122, 28, 74, 0.1);
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .birthday-message p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #5A1C35;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsif */
+        @media (max-width: 1024px) {
+            .main-title {
+                font-size: 3.8rem;
+                padding: 20px 40px;
+            }
+            
+            .name-display {
+                font-size: 2.8rem;
+                padding: 25px 40px;
+            }
+            
+            .cake-container {
+                width: 450px;
+                transform: scale(0.9);
+            }
+            
+            .cake {
+                width: 360px;
+            }
+            
+            .cake-top {
+                width: 390px;
+            }
+            
+            .cake-middle {
+                width: 370px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+                padding: 18px 35px;
+                letter-spacing: 1px;
+            }
+            
+            .name-display {
+                font-size: 2.2rem;
+                padding: 20px 35px;
+                margin: 30px 20px;
+            }
+            
+            .cake-container {
+                width: 380px;
+                transform: scale(0.8);
+                margin: 20px auto;
+            }
+            
+            .next-button {
+                padding: 16px 40px;
+                font-size: 1.2rem;
+            }
+            
+            .birthday-message {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            .music-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.5rem;
+                padding: 15px 25px;
+            }
+            
+            .name-display {
+                font-size: 1.8rem;
+                padding: 18px 25px;
+            }
+            
+            .cake-container {
+                width: 320px;
+                transform: scale(0.7);
+            }
+            
+            .next-button {
+                padding: 14px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .birthday-message p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animasi dengan Balon -->
+    <div class="animated-bg" id="animatedBg"></div>
+    
+    <!-- Container Utama -->
+    <div class="birthday-container">
+        <h1 class="main-title">HAPPY BIRTHDAY</h1>
+        
+        <div class="name-display" id="nameText"></div>
+        
+        <!-- Pesan Ucapan -->
+        <div class="birthday-message">
+            <p>Semoga di hari spesial ini, kebahagiaan selalu menyertaimu</p>
+            <p>dan semua impian serta harapanmu menjadi kenyataan</p>
+        </div>
+        
+        <!-- Kue Ulang Tahun dengan 20 Lilin -->
+        <div class="cake-container">
+            <div class="cake"></div>
+            <div class="cake-top"></div>
+            <div class="cake-middle"></div>
+            <div class="candles-container" id="candlesContainer"></div>
+        </div>
+        
+        <!-- Tombol Next untuk lanjut ke Wish Spesial -->
+        <button class="next-button" id="nextButton"></button>
+    </div>
+    
+    <!-- Kontrol Musik -->
+    <div class="music-controls">
+        <button class="music-btn" id="musicToggle">🎵</button>
+    </div>
+    
+    <!-- Audio untuk Lagu -->
+    <audio id="birthdaySong" loop>
+        <source src="original sound - hylyriks_musicaldown.com_1770426473.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elemen DOM
+            const animatedBg = document.getElementById('animatedBg');
+            const nameText = document.getElementById('nameText');
+            const birthdaySong = document.getElementById('birthdaySong');
+            const musicToggle = document.getElementById('musicToggle');
+            const nextButton = document.getElementById('nextButton');
+            const candlesContainer = document.getElementById('candlesContainer');
+            
+            // Konfigurasi
+            let isPlaying = true;
+            const name = "EVI SHINTA VALENTINE SARAGIH";
+            const totalCandles = 20;
+            
+            // Warna balon dalam tema pink
+            const balloonColors = [
+                '#FFB6C1', '#FFC0CB', '#FFD9E3', 
+                '#FFACC7', '#FFB7C5', '#FFC2D1',
+                '#FFADC9', '#FFBBD5', '#FFC8DA',
+                '#FFD6E0', '#FFE4E6', '#FFF0F5'
+            ];
+            
+            // 1. Buat 20 lilin
+            function createCandles() {
+                candlesContainer.innerHTML = '';
+                for (let i = 0; i < totalCandles; i++) {
+                    const candle = document.createElement('div');
+                    candle.className = 'candle';
+                    candle.style.setProperty('--i', i);
+                    
+                    const flame = document.createElement('div');
+                    flame.className = 'flame';
+                    
+                    candle.appendChild(flame);
+                    candlesContainer.appendChild(candle);
+                }
+            }
+            
+            // 2. Buat balon estetik
+            function createBalloons() {
+                for (let i = 0; i < 15; i++) {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'floating-balloon';
+                    balloon.style.setProperty('--x-move', (Math.random() * 2 - 1));
+                    balloon.style.left = Math.random() * 100 + 'vw';
+                    balloon.style.background = `radial-gradient(circle at 30% 30%, 
+                        ${balloonColors[Math.floor(Math.random() * balloonColors.length)]}, 
+                        ${balloonColors[Math.floor(Math.random() * balloonColors.length)]})`;
+                    balloon.style.animationDuration = (20 + Math.random() * 20) + 's';
+                    balloon.style.animationDelay = (i * 0.5) + 's';
+                    balloon.style.width = (Math.random() * 40 + 60) + 'px';
+                    balloon.style.height = (parseInt(balloon.style.width) * 1.25) + 'px';
+                    
+                    animatedBg.appendChild(balloon);
+                    
+                    // Auto remove after animation
+                    setTimeout(() => {
+                        if (balloon.parentNode) {
+                            balloon.remove();
+                        }
+                    }, 40000);
+                }
+            }
+            
+            // 3. Buat kelopak bunga
+            function createPetals() {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const petal = document.createElement('div');
+                        petal.className = 'petal';
+                        petal.style.setProperty('--x-move', (Math.random() * 2 - 1));
+                        petal.style.left = Math.random() * 100 + 'vw';
+                        petal.style.width = (Math.random() * 10 + 10) + 'px';
+                        petal.style.height = petal.style.width;
+                        petal.style.animationDuration = (15 + Math.random() * 15) + 's';
+                        petal.style.animationDelay = (Math.random() * 5) + 's';
+                        petal.style.opacity = Math.random() * 0.5 + 0.3;
+                        
+                        document.body.appendChild(petal);
+                        
+                        // Auto remove after animation
+                        setTimeout(() => {
+                            if (petal.parentNode) {
+                                petal.remove();
+                            }
+                        }, 30000);
+                    }, i * 300);
+                }
+            }
+            
+            // 4. Inisialisasi musik
+            function initMusic() {
+                birthdaySong.volume = 0.5;
+                birthdaySong.play().then(() => {
+                    musicToggle.textContent = '🎵';
+                    isPlaying = true;
+                }).catch(e => {
+                    console.log("Autoplay diblokir, klik tombol untuk memutar musik");
+                    musicToggle.textContent = '▶️';
+                    isPlaying = false;
+                });
+            }
+            
+            // 5. Animasi teks nama
+            function animateName() {
+                let nameIndex = 0;
+                
+                function typeCharacter() {
+                    if (nameIndex <= name.length) {
+                        nameText.textContent = name.substring(0, nameIndex);
+                        nameIndex++;
+                        setTimeout(typeCharacter, 120);
+                    }
+                }
+                
+                setTimeout(typeCharacter, 800);
+            }
+            
+            // 6. Event Listeners
+            musicToggle.addEventListener('click', function() {
+                if (isPlaying) {
+                    birthdaySong.pause();
+                    musicToggle.textContent = '🔇';
+                    isPlaying = false;
+                } else {
+                    birthdaySong.play().then(() => {
+                        musicToggle.textContent = '🎵';
+                        isPlaying = true;
+                    }).catch(e => {
+                        console.log("Gagal memutar musik");
+                        musicToggle.textContent = '▶️';
+                    });
+                }
+            });
+            
+            nextButton.addEventListener('click', function() {
+                // Tambahkan animasi klik
+                this.style.transform = 'translateY(2px) scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                // Simpan status dan redirect ke halaman wish
+                localStorage.setItem('birthdayWishPage', 'true');
+                window.location.href = 'birthday-wish.html';
+            });
+            
+            // 7. Mulai semua animasi
+            createCandles();
+            createBalloons();
+            createPetals();
+            animateName();
+            initMusic();
+            
+            // Balon baru setiap 30 detik
+            setInterval(createBalloons, 30000);
+            
+            // Kelopak baru setiap 25 detik
+            setInterval(createPetals, 25000);
+            
+            // 8. Efek hover pada tombol
+            nextButton.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            nextButton.addEventListener('mouseleave', function() {
+                if (!this.isClicked) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+            
+            // 9. Tambahkan beberapa balon saat halaman dimuat
+            setTimeout(createBalloons, 1000);
+            setTimeout(createBalloons, 3000);
+        });
+    </script>
+</body>
+</html>
